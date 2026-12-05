@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Інтерактивна робота — Верстка вебсторінок</title>
+<style>
+:root{--bg:#f3f5f1;--ink:#202a26;--muted:#66736c;--green:#426b58;--pale:#e8f0e9;--line:#dce4dc;--card:#fff;--amber:#fff5df;--red:#a74747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif}
+.hero{background:#263b34;color:#fff;padding:32px 20px}.wrap{max-width:980px;margin:auto;padding:0 18px}.kicker{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#c9d8ce;font-weight:700}
+h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;margin:8px 0}.hero p{color:#e0e9e2;max-width:740px}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pills span{border:1px solid #71877a;border-radius:30px;padding:4px 11px;font-size:.82rem}
+main{padding:24px 0 60px}.status,.task,.final{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:15px 0;box-shadow:0 8px 25px rgba(28,45,36,.055)}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.muted{color:var(--muted);font-size:.88rem}.bar{height:8px;background:#edf1ec;border-radius:20px;overflow:hidden;margin-top:9px}.bar>div{height:100%;width:0;background:var(--green);transition:width .2s}
+.taskhead{display:flex;align-items:flex-start;gap:11px}.n{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--pale);color:var(--green);font-weight:800;display:grid;place-items:center}
+h2{font-size:1.12rem;margin:0 0 4px}.pts{margin-left:auto;white-space:nowrap;background:#f3f0e9;color:#77572f;border-radius:20px;padding:3px 9px;font-size:.8rem;font-weight:700}
+p{margin:10px 0}.opts{display:grid;gap:7px;margin:12px 0}.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}.opt:hover{background:#fafcf9;border-color:#a7bca9}.opt input{margin-top:5px;accent-color:var(--green)}
+select,input[type=text],textarea{font:inherit;border:1px solid #cbd6cc;border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);max-width:100%}
+select{width:100%}textarea{width:100%;min-height:85px;resize:vertical}
+button{font:inherit;font-weight:650;border:0;border-radius:9px;padding:9px 14px;background:var(--green);color:#fff;cursor:pointer}button:hover{filter:brightness(.95)}button.alt{background:#edf2ed;color:#355744;border:1px solid #d6e1d7}button.line{background:#fff;color:var(--green);border:1px solid var(--line)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hint{display:none;margin-top:10px;padding:10px 12px;background:var(--amber);border-left:4px solid #d5a052;border-radius:7px;color:#674b28}.hint.on{display:block}
+.editor{background:#18231f;border-radius:12px;padding:13px;margin:12px 0;color:#dce9df}.editorbar{display:flex;align-items:center;gap:7px;border-bottom:1px solid #405149;padding:0 0 10px;margin-bottom:10px}.dot{width:9px;height:9px;border-radius:50%;background:#d47d6f}.dot:nth-child(2){background:#d6b45d}.dot:nth-child(3){background:#7eae86}.filename{margin-left:7px;font:12px Consolas,monospace;color:#b9c9be}.prompt{font:13px Consolas,monospace;color:#a7c7ae;margin:8px 0}.editor textarea{background:#101915;color:#e2eee5;border:1px solid #405149;border-radius:8px;font:14px/1.55 Consolas,monospace;min-height:74px;outline:none}.editor textarea:focus{border-color:#8eb49a}.editor .tip{font-size:.8rem;color:#afc0b4;margin-top:8px}
+.feedback{font-weight:650;margin-top:8px}.good{color:#28734b}.bad{color:var(--red)}
+.preview{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:10px;color:#263b34}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{font-size:2.4rem;color:var(--green);font-weight:800}.final{display:none;border:2px solid #a8c7ae}.final.show{display:block}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.83rem}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}.task{padding:16px}.status{padding:16px}}
+@media print{body{background:#fff}.status button,.actions,button{display:none!important}.task,.status{box-shadow:none;break-inside:avoid}.hint{display:block}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<div class="kicker">Інформатика · 11 клас</div>
+<h1>Верстка вебсторінок</h1>
+<p>Інтерактивна практична робота: спочатку перевір теорію, а потім виконай короткі вправи з введення HTML- і CSS-коду в редакторі, схожому на термінал.</p>
+<div class="pills"><span>12 балів</span><span>25–35 хвилин</span><span>10 завдань</span><span>Працює офлайн</span></div>
+</div></div>
+<main class="wrap">
+<section class="status">
+<div class="flex"><b>Прогрес виконання</b><span class="muted" id="progressText">Відповіді ще не перевірено</span></div>
+<div class="bar"><div id="progress"></div></div>
+<p class="muted">Теорія — 6 балів. Практичне введення коду — 6 балів. Підказки можна відкривати під час виконання.</p>
+</section>
+
+<!-- THEORY: 6 points -->
+<section class="task">
+<div class="taskhead"><div class="n">1</div><div><h2>Для чого потрібні HTML і CSS?</h2><div class="muted">Обери правильне твердження.</div></div><span class="pts">1 бал</span></div>
+<div class="opts">
+<label class="opt"><input type="radio" name="q1" value="a"> HTML задає структуру сторінки, CSS — її зовнішній вигляд.</label>
+<label class="opt"><input type="radio" name="q1" value="b"> HTML відповідає лише за кольори, CSS — за текст.</label>
+<label class="opt"><input type="radio" name="q1" value="c"> HTML і CSS — назви одного й того самого.</label>
+</div><button class="alt" onclick="hint('h1')">Підказка</button><div class="hint" id="h1">HTML — це структура та зміст, CSS — оформлення: кольори, шрифти, відступи й розташування.</div>
+</section>
+
+<section class="task">
+<div class="taskhead"><div class="n">2</div><div><h2>Визнач семантичні елементи</h2><div class="muted">Установи відповідність.</div></div><span class="pts">1 бал</span></div>
+<div class="grid2">
+<label>Шапка сторінки<select id="m1"><option value="">— обери тег —</option><option>header</option><option>nav</option><option>main</option><option>footer</option></select></label>
+<label>Навігаційне меню<select id="m2"><option value="">— обери тег —</option><option>header</option><option>nav</option><option>main</option><option>footer</option></select></label>
+<label>Основний вміст<select id="m3"><option value="">— обери тег —</option><option>header</option><option>nav</option><option>main</option><option>footer</option></select></label>
+<label>Підвал сторінки<select id="m4"><option value="">— обери тег —</option><option>header</option><option>nav</option><option>main</option><option>footer</option></select></label>
+</div><button class="alt" onclick="hint('h2')">Підказка</button><div class="hint" id="h2">header — шапка; nav — навігація; main — головний вміст; footer — підвал.</div>
+</section>
+
+<section class="task">
+<div class="taskhead"><div class="n">3</div><div><h2>Який тег створює гіперпосилання?</h2><div class="muted">Обери один варіант.</div></div><span class="pts">1 бал</span></div>
+<div class="opts">
+<label class="opt"><input type="radio" name="q3" value="a"> <code>&lt;img&gt;</code></label>
+<label class="opt"><input type="radio" name="q3" value="b"> <code>&lt;a&gt;</code></label>
+<label class="opt"><input type="radio" name="q3" value="c"> <code>&lt;p&gt;</code></label>
+</div><button class="alt" onclick="hint('h3')">Підказка</button><div class="hint" id="h3">Тег посилання має атрибут href, у якому вказують адресу або якір розділу.</div>
+</section>
+
+<section class="task">
+<div class="taskhead"><div class="n">4</div><div><h2>Який атрибут зображення містить шлях до файлу?</h2><div class="muted">Обери правильну відповідь.</div></div><span class="pts">1 бал</span></div>
+<div class="opts">
+<label class="opt"><input type="radio" name="q4" value="a"> href</label>
+<label class="opt"><input type="radio" name="q4" value="b"> alt</label>
+<label class="opt"><input type="radio" name="q4" value="c"> src</label>
+</div><button class="alt" onclick="hint('h4')">Підказка</button><div class="hint" id="h4">src — source (джерело файлу), alt — альтернативний текстовий опис зображення.</div>
+</section>
+
+<section class="task">
+<div class="taskhead"><div class="n">5</div><div><h2>Що змінює властивість CSS color?</h2><div class="muted">Обери правильний варіант.</div></div><span class="pts">1 бал</span></div>
+<div class="opts">
+<label class="opt"><input type="radio" name="q5" value="a"> Колір тексту</label>
+<label class="opt"><input type="radio" name="q5" value="b"> Ширину елемента</label>
+<label class="opt"><input type="radio" name="q5" value="c"> Відстань між блоками</label>
+</div><button class="alt" onclick="hint('h5')">Підказка</button><div class="hint" id="h5">color задає колір переднього плану — зазвичай тексту. Для кольору тла використовують background-color.</div>
+</section>
+
+<section class="task">
+<div class="taskhead"><div class="n">6</div><div><h2>Як працює внутрішнє посилання?</h2><div class="muted">Обери правильне пояснення.</div></div><span class="pts">1 бал</span></div>
+<div class="opts">
+<label class="opt"><input type="radio" name="q6" value="a"> href="#about" переходить до елемента з id="about".</label>
+<label class="opt"><input type="radio" name="q6" value="b"> href="#about" відкриває зображення about.jpg.</label>
+<label class="opt"><input type="radio" name="q6" value="c"> Для переходу потрібно завжди перезавантажувати сайт.</label>
+</div><button class="alt" onclick="hint('h6')">Підказка</button><div class="hint" id="h6">Значення після # у href має збігатися зі значенням id потрібного елемента.</div>
+</section>
+
+<div style="margin:26px 0 12px"><div class="kicker" style="color:#496b59">Практична частина · введення коду</div><h2 style="font-size:1.45rem;margin:5px 0">Виконай команди у вікнах редактора</h2><p class="muted">У кожному полі введи потрібний фрагмент коду. Це навчальна симуляція: код не запускається на комп’ютері, а автоматично перевіряється за змістом.</p></div>
+
+<section class="task" id="p1">
+<div class="taskhead"><div class="n">7</div><div><h2>Введи HTML-заголовок</h2><div class="muted">Створи заголовок першого рівня з текстом Мій перший сайт.</div></div><span class="pts">1.5 бала</span></div>
+<div class="editor"><div class="editorbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="filename">index.html · редактор коду</span></div><div class="prompt">student@web:~$ введи HTML-фрагмент</div><textarea id="code1" spellcheck="false" placeholder="Введи тег h1 з текстом Мій перший сайт..."></textarea><div class="tip">Підказка: тег має відкриватися і закриватися. Приклад форми: &lt;тег&gt;текст&lt;/тег&gt;</div></div>
+<button class="alt" onclick="hint('hp1')">Показати підказку</button><div class="hint" id="hp1">Початок фрагмента: &lt;h1&gt; ... Далі текст заголовка, а наприкінці — &lt;/h1&gt;.</div>
+<div class="feedback" id="f1"></div>
+</section>
+
+<section class="task" id="p2">
+<div class="taskhead"><div class="n">8</div><div><h2>Створи посилання на розділ</h2><div class="muted">Введи HTML-код посилання з текстом Про мене, яке веде до id="about".</div></div><span class="pts">1.5 бала</span></div>
+<div class="editor"><div class="editorbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="filename">navigation.html · редактор коду</span></div><div class="prompt">student@web:~$ введи HTML-фрагмент</div><textarea id="code2" spellcheck="false" placeholder="Введи тег посилання з href..."></textarea><div class="tip">Підказка: посилання створює тег &lt;a&gt;, адресу або якір задає href.</div></div>
+<button class="alt" onclick="hint('hp2')">Показати підказку</button><div class="hint" id="hp2">Шаблон: &lt;a href="#..."&gt;...&lt;/a&gt;. У href вкажи about, а між тегами — Про мене.</div>
+<div class="feedback" id="f2"></div>
+</section>
+
+<section class="task" id="p3">
+<div class="taskhead"><div class="n">9</div><div><h2>Додай зображення</h2><div class="muted">Зображення profile.jpg лежить у папці images. Введи тег із шляхом і alt-текстом Моє фото.</div></div><span class="pts">1.5 бала</span></div>
+<div class="editor"><div class="editorbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="filename">index.html · редактор коду</span></div><div class="prompt">student@web:~$ введи HTML-фрагмент</div><textarea id="code3" spellcheck="false" placeholder="Введи тег img з атрибутами src та alt..."></textarea><div class="tip">Підказка: використай тег img, атрибути src і alt. Тег img не потребує парного закривального тегу.</div></div>
+<button class="alt" onclick="hint('hp3')">Показати підказку</button><div class="hint" id="hp3">Шлях має бути images/profile.jpg. Атрибут alt повинен містити текст Моє фото.</div>
+<div class="feedback" id="f3"></div>
+</section>
+
+<section class="task" id="p4">
+<div class="taskhead"><div class="n">10</div><div><h2>Напиши CSS-правило</h2><div class="muted">Зроби всі абзаци зеленими. Введи правило для селектора p.</div></div><span class="pts">1.5 бала</span></div>
+<div class="editor"><div class="editorbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="filename">style.css · редактор коду</span></div><div class="prompt">student@web:~$ введи CSS-правило</div><textarea id="code4" spellcheck="false" placeholder="Введи селектор p та властивість color..."></textarea><div class="tip">Підказка: CSS-правило має вигляд: селектор { властивість: значення; }</div></div>
+<button class="alt" onclick="hint('hp4')">Показати підказку</button><div class="hint" id="hp4">Селектор: p. Властивість: color. Значення: green. Не забудь фігурні дужки та крапку з комою.</div>
+<div class="feedback" id="f4"></div>
+</section>
+
+<div class="flex" style="justify-content:center;margin:25px 0">
+<button onclick="checkAll()" style="padding:13px 22px">Перевірити всі завдання</button>
+<button class="alt" onclick="resetAll()">Очистити відповіді</button>
+</div>
+<section class="final" id="final" aria-live="polite">
+<div class="muted">ПІДСУМКОВИЙ РЕЗУЛЬТАТ</div><div class="result"><span id="score">0</span> / 12 балів</div>
+<p id="summary"></p><div id="breakdown"></div>
+<div class="actions"><button class="alt" onclick="window.print()">Надрукувати результат</button></div>
+</section>
+</main>
+<footer>Навчальний матеріал · HTML5 + CSS · 11 клас</footer>
+<script>
+function hint(id){document.getElementById(id).classList.toggle('on')}
+function val(name){let x=document.querySelector(`[name="${name}"]:checked`);return x?x.value:''}
+function norm(s){return s.toLowerCase().replace(/\s+/g,' ').replace(/["']/g,'"').trim()}
+function hasAll(s,parts){return parts.every(p=>s.includes(p))}
+function checkCode(id,parts,feedbackId,successText,failText){
+ const s=norm(document.getElementById(id).value);
+ const ok=hasAll(s,parts);
+ const f=document.getElementById(feedbackId);f.textContent=ok?'✓ '+successText:'✗ '+failText;f.className='feedback '+(ok?'good':'bad');
+ return ok?1.5:0;
+}
+function checkAll(){
+ let total=0,rows=[];
+ const theory=[
+  [val('q1')==='a','1. HTML і CSS: правильна відповідь — HTML задає структуру, CSS оформлення.'],
+  [['header','nav','main','footer'].every((x,i)=>document.getElementById('m'+(i+1)).value===x),'2. Семантичні елементи: header, nav, main, footer.'],
+  [val('q3')==='b','3. Гіперпосилання створює тег a.'],
+  [val('q4')==='c','4. Шлях до зображення задає src.'],
+  [val('q5')==='a','5. Властивість color змінює колір тексту.'],
+  [val('q6')==='a','6. Якір #about веде до елемента з id="about".']
+ ];
+ theory.forEach((x,i)=>{if(x[0])total+=1;rows.push(`<p>${x[0]?'✓':'✗'} ${x[1]} <b>${x[0]?'+1':'0'} бал</b></p>`)});
+ const practical=[
+  checkCode('code1',['<h1>','мій перший сайт','</h1>'],'f1','Правильно! Заголовок h1 записано коректно.','Перевір відкривальний тег, текст і закривальний тег h1.'),
+  checkCode('code2',['<a','href="#about"','>про мене</a>'],'f2','Правильно! Посилання веде до розділу about.','Перевір тег a, href="#about" і текст Про мене.'),
+  checkCode('code3',['<img','src="images/profile.jpg"','alt="моє фото"'],'f3','Правильно! Зображення має шлях і альтернативний опис.','Перевір img, src="images/profile.jpg" та alt="Моє фото".'),
+  checkCode('code4',['p','color: green','{','}'],'f4','Правильно! CSS задає зелений колір абзацам.','Потрібен селектор p і правило color: green; усередині фігурних дужок.')
+ ];
+ practical.forEach((x,i)=>{total+=x;rows.push(`<p>${x?'✓':'✗'} Практичне завдання ${i+7}: <b>${x?'1.5':'0'} бала</b></p>`)});
+ document.getElementById('score').textContent=Number.isInteger(total)?total:total.toFixed(1);
+ document.getElementById('summary').textContent=total>=10?'Чудово! Ти впевнено орієнтуєшся в основах HTML і CSS.':total>=7?'Хороший результат. Переглянь завдання, у яких втрачено бали, і повтори відповідні поняття.':'Варто ще потренуватися. Скористайся підказками та повтори основні HTML-теги й CSS-властивості.';
+ document.getElementById('breakdown').innerHTML=rows.join('');
+ document.getElementById('final').classList.add('show');
+ document.getElementById('progressText').textContent=`Нараховано ${total.toFixed(1)} із 12 балів`;
+ document.getElementById('progress').style.width=(total/12*100)+'%';
+ document.getElementById('final').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function resetAll(){
+ document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);
+ document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);
+ document.querySelectorAll('textarea').forEach(x=>x.value='');
+ document.querySelectorAll('.hint').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback'});
+ document.getElementById('final').classList.remove('show');
+ document.getElementById('progress').style.width='0';
+ document.getElementById('progressText').textContent='Відповіді ще не перевірено';
+}
+</script>
+</body></html>
